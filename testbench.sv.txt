@@ -1,0 +1,62 @@
+
+
+module testbench;
+
+    reg reset;
+    reg enable;
+    reg input_a;
+    reg input_b;
+
+    wire expected_output;
+
+    // Instantiate the design module
+    logic_design dut (
+        .reset(reset),
+        .enable(enable),
+        .input_a(input_a),
+        .input_b(input_b),
+        .expected_output(expected_output)
+    );
+
+    initial begin
+
+        // Generate waveform file
+        $dumpfile("waveform.vcd");
+        $dumpvars(0, testbench);
+
+        // Display simulation results
+        $display("Time  Reset Enable A B | Output");
+
+        $monitor("%0t    %b     %b     %b %b | %b",
+                 $time, reset, enable,
+                 input_a, input_b, expected_output);
+
+        // Test Case 1
+        reset = 0; enable = 1; input_a = 1; input_b = 1;
+        #10;
+
+        // Test Case 2
+        reset = 0; enable = 0; input_a = 1; input_b = 1;
+        #10;
+
+        // Test Case 3
+        reset = 0; enable = 1; input_a = 0; input_b = 1;
+        #10;
+
+        // Test Case 4
+        reset = 1; enable = 1; input_a = 1; input_b = 1;
+        #10;
+
+        // Test Case 5
+        reset = 0; enable = 1; input_a = 1; input_b = 0;
+        #10;
+
+        // Test Case 6
+        reset = 0; enable = 1; input_a = 0; input_b = 0;
+        #10;
+
+        $finish;
+
+    end
+
+endmodule

@@ -1,0 +1,95 @@
+# Task 4 – Document Timing and Results
+
+## 1. Project Overview
+
+This project documents the simulation timing and results of a digital logic design using Verilog HDL. The design was implemented and simulated using EDA Playground.
+
+**EDA Playground Link:** https://edaplayground.com/x/Lb_x
+
+## 2. Objective
+
+- To simulate a digital logic design using Verilog HDL.
+- To verify the output for different input combinations.
+- To observe input and output waveforms.
+- To document simulation timing and results.
+- To compare expected and observed outputs.
+
+## 3. Tools and Technologies Used
+
+- EDA Playground
+- Icarus Verilog
+- EPWave
+- Verilog HDL
+
+## 4. Design Description
+
+The design contains four input signals and one output signal.
+
+**Inputs:**
+- reset
+- enable
+- input_a
+- input_b
+
+**Output:**
+- expected_output
+
+### Boolean Expression
+
+`expected_output = (~reset) & enable & input_a & input_b`
+
+The output becomes HIGH only when reset is LOW and all other inputs are HIGH.
+
+## 5. Timing Assumptions
+
+- Simulation timescale: 1ns/1ps.
+- Each test case is applied for 10 ns.
+- Six test cases are simulated.
+- Total simulation duration: 60 ns.
+- The design uses combinational logic.
+- Physical hardware timing measurements were not performed.
+
+## 6. Simulation Test Cases and Results
+
+| Test Case | Reset | Enable | Input A | Input B | Expected Output | Observed Output |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| 2 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 3 | 0 | 1 | 0 | 1 | 0 | 0 |
+| 4 | 1 | 1 | 1 | 1 | 0 | 0 |
+| 5 | 0 | 1 | 1 | 0 | 0 | 0 |
+| 6 | 0 | 1 | 0 | 0 | 0 | 0 |
+
+**Result:** All six test cases produced the expected output.
+
+## 7. Waveform Analysis
+
+The waveform was generated using EPWave.
+
+The waveform displays:
+- Reset signal
+- Enable signal
+- Input A
+- Input B
+- Expected output
+
+The output changes according to the input conditions. It becomes HIGH only when reset is LOW and enable, input_a, and input_b are HIGH.
+
+## 8. Evidence
+
+The following screenshots are included as simulation evidence:
+
+1. `Task4_Simulation_Output.png` – Simulation output showing all six test cases.
+2. `Task4_Waveform.png` – EPWave waveform showing input and output signal transitions.
+
+## 9. Assumptions and Limitations
+
+- Synthetic practice data was used.
+- The simulation assumes ideal digital logic.
+- No physical hardware implementation was performed.
+- Propagation delays and physical timing signoff were not evaluated.
+- Results are based on functional simulation.
+
+## 10. Conclusion
+
+The digital logic design was successfully simulated using Verilog HDL in EDA Playground. All six test cases produced the expected outputs. The waveform was generated and observed using EPWave. The simulation timing assumptions, test results, and evidence were documented successfully.
